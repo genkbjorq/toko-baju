@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DANISH WEAR</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Unbounded:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#fdf8f3;color:#2b2118;overflow-x:hidden;font-family:'Plus Jakarta Sans',sans-serif}
+  img{max-width:100%}
+  header{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e8ddd0;position:sticky;top:0;z-index:10}
+  .logo{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #e11d2e;background:#000}
+  .logo-text b{font-family:'Unbounded';font-size:16px;color:#e11d2e;display:block;line-height:1}
+  .logo-text span{font-size:9px;letter-spacing:3px;color:#2563eb;font-weight:800}
+  .cart{background:linear-gradient(180deg,#f87171,#e11d2e 55%,#991b1b);color:#fff;padding:8px 14px 8px 10px;border-radius:30px;font-weight:800;cursor:pointer;font-size:12px;flex:0 0 auto;display:flex;align-items:center;gap:8px;box-shadow:0 8px 18px rgba(225,29,46,.35),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.15)}
+  .cart-icon{width:30px;height:30px;flex:0 0 auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+
+  .brand-ads{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;max-width:560px;margin:0 auto}
+  .brand-box{position:relative;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#c0c0c0 0%,#f5e7b8 25%,#d4af37 50%,#f9f3d9 75%,#a8a8a8 100%) border-box;box-shadow:0 4px 12px rgba(212,175,55,.25), inset 0 1px 0 #fff}
+  .brand-box::after{content:'';position:absolute;top:-60%;left:-80%;width:55%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),rgba(212,175,55,.6),transparent);transform:rotate(18deg);animation:shineMove 3.2s ease-in-out infinite;pointer-events:none}
+  .brand-box:nth-child(2)::after{animation-delay:.15s}.brand-box:nth-child(3)::after{animation-delay:.3s}.brand-box:nth-child(4)::after{animation-delay:.45s}.brand-box:nth-child(5)::after{animation-delay:.6s}.brand-box:nth-child(6)::after{animation-delay:.75s}
+  @keyframes shineMove{0%{left:-80%}45%{left:130%}100%{left:130%}}
+  .brand-box span{font-weight:900;font-size:11px;letter-spacing:1px;color:#2b2118;text-transform:uppercase;white-space:nowrap;animation:brandIn .5s ease;position:relative;z-index:1}
+  .brand-box:nth-child(2) span{font-family:'Playfair Display';font-size:13px}
+  .brand-box:nth-child(3) span{color:#e11d2e}
+  .brand-box:nth-child(4) span{letter-spacing:3px}
+  .brand-box:nth-child(5) span{font-family:'Unbounded';font-size:10px}
+  .brand-box:nth-child(6) span{color:#2563eb}
+  @keyframes brandIn{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+  .menu-bar{background:#fff;position:sticky;top:73px;z-index:9;border-bottom:1px solid #e8ddd0}
+  .menu{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;cursor:grab;scrollbar-width:none}
+  .menu::-webkit-scrollbar{display:none}.menu.dragging{cursor:grabbing}
+  .menu-item{flex:0 0 auto;display:flex;align-items:center;gap:9px;background:transparent;border:none;border-bottom:2px solid transparent;color:#5c4a36;padding:12px 16px;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;user-select:none;position:relative}
+  .menu-item svg{width:17px;height:17px;stroke:#e11d2e;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .menu-item.active{color:#e11d2e}
+  .menu-item.active::after{content:'';position:absolute;left:16px;right:16px;bottom:6px;height:2px;background:#e11d2e}
+
+  .hero{text-align:center;padding:40px 20px 14px}
+  .hero h1{font-family:'Playfair Display';font-size:clamp(28px,6vw,54px);color:#2b2118;line-height:1.25;font-weight:900;word-break:break-word}
+  .hero h1 em{color:#e11d2e;font-style:italic}
+  .hero p{color:#8a7a66;margin-top:14px;font-weight:600;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+  .hero h1 .w{display:inline-block;animation:waveAir 3.4s ease-in-out infinite;will-change:transform}
+  .hero h1 .w-space{display:inline-block;width:.32em}
+  @keyframes waveAir{0%{transform:translateY(0)}12%{transform:translateY(-16px)}24%{transform:translateY(7px)}36%{transform:translateY(0)}100%{transform:translateY(0)}}
+
+  .section{max-width:1100px;margin:30px auto 0;padding:0 16px}
+  .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #e8ddd0;padding-bottom:10px}
+  .section-head h2{font-family:'Playfair Display';font-size:24px;color:#2b2118}
+  .section-head span{font-size:11px;font-weight:800;color:#e11d2e;letter-spacing:2px}
+  .row{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;cursor:grab;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}.row.dragging{cursor:grabbing}
+  .card{flex:0 0 170px;text-align:center;cursor:pointer;user-select:none}
+  .card img{width:170px;height:200px;object-fit:cover;border-radius:6px;border:1px solid #e8ddd0;background:#fff}
+  .card .name{color:#2b2118;font-weight:800;margin-top:8px;font-size:14px}
+  .card .price{color:#e11d2e;font-weight:800;font-size:14px}
+  .card .stock{color:#8a7a66;font-size:12px}
+  .badge{display:inline-block;background:#e11d2e;color:#fff;font-size:10px;font-weight:800;letter-spacing:2px;padding:5px 12px;border-radius:2px;margin-bottom:8px;text-transform:uppercase}
+  .badge.gold{background:#facc15;color:#000}
+
+  .info{max-width:1100px;margin:40px auto 0;padding:24px 16px;background:#fff;border-top:1px solid #e8ddd0;border-bottom:1px solid #e8ddd0}
+  .info h2{font-family:'Playfair Display';font-size:24px;color:#2b2118;text-align:center;margin-bottom:6px}
+  .info .sub{text-align:center;color:#8a7a66;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .info-card{background:#fdf8f3;border:1px solid #e8ddd0;border-radius:10px;padding:16px}
+  .info-card h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e11d2e;margin-bottom:8px}
+  .info-card p,.info-card a{color:#2b2118;font-weight:600;font-size:14px;text-decoration:none;word-break:break-word}
+  .sosmed{display:flex;flex-direction:column;gap:8px}
+  .wa-btn{display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:10px 16px;border-radius:30px;font-weight:800;font-size:13px;text-decoration:none;text-align:center}
+
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2b2118;color:#fff;padding:11px 20px;border-radius:30px;font-weight:800;z-index:1000;opacity:0;pointer-events:none;font-size:14px;max-width:90vw;text-align:center}
+  .preview{position:fixed;inset:0;background:rgba(20,15,10,.92);display:none;align-items:center;justify-content:center;z-index:900;padding:16px}
+  .preview.show{display:flex}
+  .preview-card{text-align:center;max-width:90vw;width:100%;max-width:420px}
+  .preview-card img{width:min(380px,82vw);height:min(380px,82vw);object-fit:cover;border-radius:8px}
+  .preview-card h2{margin-top:16px;font-family:'Playfair Display';font-size:26px;color:#fff}
+  .p-price{color:#facc15;font-size:20px;font-weight:800;margin-top:6px}
+  .p-stock{color:#ccc;margin-top:6px}
+  .preview-card button{margin-top:16px;background:#e11d2e;color:#fff;border:none;padding:13px 32px;border-radius:2px;font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+  .close-x{position:absolute;top:20px;right:22px;background:#fff;color:#111;border:none;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;font-weight:bold}
+  .cat-page{position:fixed;inset:0;background:#fdf8f3;z-index:800;display:none;flex-direction:column;overflow-y:auto;padding:80px 16px 40px}
+  .cat-page.show{display:flex}
+  .cat-title{text-align:center;color:#2b2118;font-family:'Playfair Display';font-size:30px;margin-bottom:8px;pointer-events:none}
+  .cat-sub{text-align:center;color:#8a7a66;margin-bottom:24px;pointer-events:none;font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+  .cat-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:1000px;margin:0 auto}
+  .cat-card{width:160px;text-align:center;cursor:pointer}
+  .cat-card img{width:160px;height:190px;object-fit:cover;border-radius:6px;border:1px solid #e8ddd0;background:#fff}
+  .cat-card .name{color:#2b2118;font-weight:800;margin-top:8px}
+  .cat-card .price{color:#e11d2e;font-weight:800}
+  .cat-card .stock{color:#8a7a66}
+  footer{text-align:center;color:#8a7a66;padding:24px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+
+  /* TABLET */
+  @media(max-width:1024px){
+    header{flex-wrap:wrap}
+    .brand-ads{order:3;flex:0 0 100%;max-width:100%;grid-template-columns:repeat(6,1fr)}
+    .menu-bar{top:0;position:relative}
+  }
+  /* HP */
+  @media(max-width:768px){
+    header{padding:10px 12px;gap:8px}
+    .logo-img{width:44px;height:44px}
+    .logo-text b{font-size:13px}
+    .logo-text span{display:none}
+    .cart{font-size:11px;padding:6px 10px 6px 8px}
+    .cart-icon{width:26px;height:26px}
+    .brand-ads{grid-template-columns:repeat(3,1fr);gap:6px}
+    .brand-box{height:36px}
+    .brand-box span{font-size:9px}
+    .menu-bar{position:sticky;top:0}
+    .menu-item{padding:10px 12px;font-size:11px;letter-spacing:1px}
+    .hero{padding:26px 14px 10px}
+    .hero h1{font-size:clamp(24px,8vw,34px)}
+    .card{flex:0 0 140px}
+    .card img{width:140px;height:165px}
+    .cat-card{width:calc(50% - 10px);max-width:170px}
+    .cat-card img{width:100%;height:180px}
+    .preview-card img{width:min(300px,80vw);height:min(300px,80vw)}
+    .preview-card h2{font-size:22px}
+    .section-head h2{font-size:20px}
+  }
+  @media(max-width:400px){
+    .logo-img{width:38px;height:38px}
+    .brand-box span{font-size:7px}
+    .card{flex:0 0 125px}
+    .card img{width:125px;height:150px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.png" alt="Danish" class="logo-img" onerror="this.style.display='none'">
+    <div class="logo-text"><b>DANISH</b><span>WEAR</span></div>
+  </div>
+
+  <div class="brand-ads" id="brandAds">
+    <div class="brand-box"><span>NIKE</span></div>
+    <div class="brand-box"><span>ZARA</span></div>
+    <div class="brand-box"><span>ADIDAS</span></div>
+    <div class="brand-box"><span>GUCCI</span></div>
+    <div class="brand-box"><span>H&M</span></div>
+    <div class="brand-box"><span>UNIQLO</span></div>
+  </div>
+
+  <div class="cart" id="cart">
+    <svg class="cart-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="basket2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+        <linearGradient id="handle2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
+      </defs>
+      <path d="M6 12h6l4 28h30l6-20H16" fill="none" stroke="url(#handle2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 24h36l-4 18H20L14 24z" fill="url(#basket2)" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M22 24v18M30 24v18M38 24v18" stroke="#92400e" stroke-width="2" opacity=".55"/>
+      <circle cx="22" cy="50" r="5" fill="#1f2937" stroke="#e5e7eb" stroke-width="2"/>
+      <circle cx="44" cy="50" r="5" fill="#1f2937" stroke="#e5e7eb" stroke-width="2"/>
+    </svg>
+    <span id="cartText">0 - Rp 0</span>
+  </div>
+</header>
+
+<nav class="menu-bar"><div class="menu" id="menu"></div></nav>
+
+<div class="hero">
+  <h1 id="waveTitle">Elegance dalam <em>Setiap Pertemuan</em></h1>
+  <p>New Collection — Danish Wear</p>
+</div>
+
+<div class="section">
+  <div class="section-head"><h2>New Item</h2><span>Just Arrived</span></div>
+  <div class="row" id="newRow"></div>
+</div>
+
+<div class="section">
+  <div class="section-head"><h2>Best Seller</h2><span>Most Loved</span></div>
+  <div class="row" id="bestRow"></div>
+</div>
+
+<div class="info">
+  <h2>Info Toko</h2>
+  <p class="sub">Hubungi kami / Kunjungi toko</p>
+  <div class="info-grid">
+    <div class="info-card"><h3>Alamat Toko</h3><p>building</p></div>
+    <div class="info-card"><h3>WhatsApp</h3><p>building</p><a class="wa-btn" href="https://wa.me/building" target="_blank">Chat WhatsApp</a></div>
+    <div class="info-card"><h3>Media Sosial</h3><div class="sosmed">
+      <a href="building" target="_blank">Facebook : building</a>
+      <a href="building" target="_blank">Instagram : building</a>
+      <a href="building" target="_blank">TikTok : building</a>
+    </div></div>
+    <div class="info-card"><h3>Jam Operasional</h3><p>building</p></div>
+  </div>
+</div>
+
+<footer>Danish Wear — Wear The Elegance</footer>
+<div class="toast" id="toast"></div>
+
+<div class="cat-page" id="catPage">
+  <h2 class="cat-title" id="catTitle"></h2>
+  <p class="cat-sub">Click item to view • Click outside to return</p>
+  <div class="cat-grid" id="catGrid"></div>
+</div>
+
+<div class="preview" id="preview">
+  <button class="close-x" id="closePreview">×</button>
+  <div class="preview-card" id="previewCard">
+    <img id="pImg"><h2 id="pName"></h2>
+    <div class="p-price" id="pPrice"></div>
+    <div class="p-stock" id="pStock"></div>
+    <button id="pBuy">Add to Cart</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const lenis = new Lenis({duration:0.9, smoothWheel:true});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}
+requestAnimationFrame(raf);
+
+const menu=document.getElementById('menu');
+let cart=0,total=0;
+const FALLBACK="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400";
+
+const icons={
+  anak:'<svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg>',
+  muslim:'<svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z"/></svg>',
+  kaos:'<svg viewBox="0 0 24 24"><path d="M8 3l-4 4 3 3 1-1v12h8V9l1 1 3-3-4-4a4 4 0 0 1-8 0z"/></svg>',
+  pria:'<svg viewBox="0 0 24 24"><path d="M9 3l3 3 3-3 4 3-2 3v12H7V9L5 6l4-3z"/></svg>',
+  wanita:'<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 12H6L10 9 9 3z"/></svg>',
+  dress:'<svg viewBox="0 0 24 24"><path d="M12 2l2 5 5 .5-4 3.5 1.5 5L12 13l-4.5 3L9 11 5 7.5 10 7l2-5z"/></svg>',
+  bawahan:'<svg viewBox="0 0 24 24"><path d="M7 3h10l1 18h-5l-1-8-1 8H6L7 3z"/></svg>',
+  aksesoris:'<svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
+};
+
+const categories={
+  anak:{label:"Baju Anak",items:[
+    {src:"https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=400",name:"Kaos Anak Dino",price:55000,stock:10,isNew:1},
+    {src:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400",name:"Set Anak Pink",price:85000,stock:6,isBest:1},
+    {src:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400",name:"Hoodie Anak",price:95000,stock:4},
+  ]},
+  muslim:{label:"Baju Muslim",items:[
+    {src:"https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400",name:"Gamis Pink Muda",price:185000,stock:5,isNew:1,isBest:1},
+    {src:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400",name:"Tunik Muslim",price:155000,stock:8},
+    {src:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400",name:"Hijab Voal",price:65000,stock:15,isBest:1},
+  ]},
+  kaos:{label:"Kaos & Hoodie",items:[
+    {src:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",name:"Kaos Hitam",price:85000,stock:10,isBest:1},
+    {src:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400",name:"Hoodie Ungu",price:150000,stock:5,isNew:1},
+    {src:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400",name:"Kaos Putih",price:65000,stock:8,isBest:1},
+  ]},
+  pria:{label:"Pria",items:[
+    {src:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400",name:"Kemeja Pria",price:145000,stock:7,isNew:1},
+    {src:"https://images.unsplash.com/photo-1603252109303-2751441dd157?w=400",name:"Kaos Pria",price:75000,stock:11,isBest:1},
+    {src:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400",name:"Jaket Pria",price:225000,stock:3},
+  ]},
+  wanita:{label:"Wanita",items:[
+    {src:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400",name:"Dress Wanita",price:175000,stock:4,isBest:1},
+    {src:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400",name:"Rok Plisket",price:115000,stock:7,isNew:1},
+    {src:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400",name:"Blouse Wanita",price:125000,stock:9},
+  ]},
+  dress:{label:"Dress",items:[
+    {src:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",name:"Dress Pesta",price:285000,stock:2,isNew:1,isBest:1},
+    {src:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400",name:"Dress Santai",price:155000,stock:6},
+    {src:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400",name:"Dress Korean",price:195000,stock:5,isNew:1},
+  ]},
+  bawahan:{label:"Celana & Rok",items:[
+    {src:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400",name:"Celana Jeans",price:145000,stock:9,isBest:1},
+    {src:"https://images.unsplash.com/photo-1584865288642-42078afe6942?w=400",name:"Celana Kulot",price:135000,stock:6},
+    {src:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400",name:"Rok Denim",price:105000,stock:8,isNew:1},
+  ]},
+  aksesoris:{label:"Aksesoris",items:[
+    {src:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400",name:"Tas Selempang",price:95000,stock:10,isBest:1},
+    {src:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=400",name:"Topi",price:45000,stock:20,isNew:1},
+    {src:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400",name:"Kacamata",price:85000,stock:7},
+  ]},
+};
+
+Object.entries(categories).forEach(([key,cat])=>{
+  const el=document.createElement('div');
+  el.className='menu-item'; el.dataset.cat=key;
+  el.innerHTML=`${icons[key]}<span>${cat.label}</span>`;
+  menu.appendChild(el);
+});
+
+const allItems = Object.values(categories).flatMap(c=>c.items);
+function makeCard(d, badgeText, badgeClass){
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML=`<span class="badge ${badgeClass}">${badgeText}</span><img loading="lazy" decoding="async" src="${d.src}" onerror="this.src='${FALLBACK}'"><div class="name">${d.name}</div><div class="price">Rp ${d.price.toLocaleString('id-ID')}</div><div class="stock">Stok: ${d.stock}</div>`;
+  card.dataset.name=d.name; card.dataset.price=d.price; card.dataset.stock=d.stock; card.dataset.src=d.src;
+  card.onclick=()=>openPreviewFromCard(card);
+  return card;
+}
+allItems.filter(i=>i.isNew).forEach(d=>document.getElementById('newRow').appendChild(makeCard(d,'New','')));
+allItems.filter(i=>i.isBest).forEach(d=>document.getElementById('bestRow').appendChild(makeCard(d,'Best Seller','gold')));
+
+function makeDraggable(el){
+  let isDown=false,startX=0,scrollLeft=0,moved=false;
+  el.addEventListener('pointerdown',e=>{isDown=true;moved=false;startX=e.clientX;scrollLeft=el.scrollLeft;el.classList.add('dragging');});
+  el.addEventListener('pointermove',e=>{if(!isDown)return;const dx=e.clientX-startX;if(Math.abs(dx)>8)moved=true;if(moved)el.scrollLeft=scrollLeft-dx;});
+  el.addEventListener('pointerup',()=>{el.classList.remove('dragging');isDown=false;});
+}
+makeDraggable(menu); makeDraggable(document.getElementById('newRow')); makeDraggable(document.getElementById('bestRow'));
+
+let menuDown=null, menuMoved=false, menuStartX=0;
+menu.addEventListener('pointerdown',e=>{menuDown=e.target.closest('.menu-item');menuMoved=false;menuStartX=e.clientX;});
+menu.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-menuStartX)>8)menuMoved=true;});
+menu.addEventListener('pointerup',()=>{if(!menuMoved&&menuDown)openCategoryPage(menuDown.dataset.cat,menuDown);menuDown=null;});
+
+const catPage=document.getElementById('catPage');
+function openCategoryPage(key,el){
+  document.querySelectorAll('.menu-item').forEach(d=>d.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('catTitle').innerText=categories[key].label;
+  const catGrid=document.getElementById('catGrid');
+  catGrid.innerHTML='';
+  categories[key].items.forEach(d=>{
+    const card=document.createElement('div');
+    card.className='cat-card';
+    card.innerHTML=`<img loading="lazy" decoding="async" src="${d.src}" onerror="this.src='${FALLBACK}'"><div class="name">${d.name}</div><div class="price">Rp ${d.price.toLocaleString('id-ID')}</div><div class="stock">Stok: ${d.stock}</div>`;
+    card.dataset.name=d.name; card.dataset.price=d.price; card.dataset.stock=d.stock; card.dataset.src=d.src;
+    card.onclick=e=>{e.stopPropagation();openPreviewFromCard(card);};
+    catGrid.appendChild(card);
+  });
+  catPage.classList.add('show');
+  lenis.stop();
+  gsap.fromTo(catPage,{opacity:0},{opacity:1,duration:.3});
+  gsap.fromTo(".cat-card",{y:30,opacity:0},{y:0,opacity:1,duration:.5,stagger:.08,ease:"power2.out"});
+}
+catPage.addEventListener('click',e=>{
+  if(!e.target.closest('.cat-card')){
+    gsap.to(catPage,{opacity:0,duration:.25,onComplete:()=>{catPage.classList.remove('show');lenis.start();}});
+  }
+});
+
+function openPreviewFromCard(card){
+  if(+card.dataset.stock<=0){showToast('Stok habis');return;}
+  previewItem=card;
+  document.getElementById('pImg').src=card.dataset.src;
+  document.getElementById('pName').innerText=card.dataset.name;
+  document.getElementById('pPrice').innerText=`Rp ${(+card.dataset.price).toLocaleString('id-ID')}`;
+  document.getElementById('pStock').innerText=`Stok tersisa: ${card.dataset.stock}`;
+  const preview=document.getElementById('preview');
+  preview.classList.add('show');
+  gsap.fromTo(preview,{opacity:0},{opacity:1,duration:.25});
+  gsap.fromTo("#previewCard",{scale:.85,opacity:0},{scale:1,opacity:1,duration:.4,ease:"back.out(1.6)"});
+}
+
+const preview=document.getElementById('preview');
+let previewItem=null;
+function closePreview(){
+  gsap.to("#previewCard",{scale:.85,opacity:0,duration:.25,onComplete:()=>{preview.classList.remove('show');}});
+  gsap.to(preview,{opacity:0,duration:.25});
+}
+document.getElementById('closePreview').onclick=e=>{e.stopPropagation();closePreview();};
+preview.addEventListener('click',e=>{if(e.target===preview)closePreview();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&preview.classList.contains('show'))closePreview();});
+document.getElementById('pBuy').onclick=()=>{
+  if(!previewItem)return;
+  let stock=+previewItem.dataset.stock; if(stock<=0)return;
+  stock--; previewItem.dataset.stock=stock;
+  const s=previewItem.querySelector('.stock'); if(s)s.innerText=`Stok: ${stock}`;
+  closePreview();
+  cart++; total+=+previewItem.dataset.price;
+  document.getElementById('cartText').innerText=`${cart} - Rp ${total.toLocaleString('id-ID')}`;
+  showToast(`${previewItem.dataset.name} masuk keranjang`);
+};
+document.getElementById('cart').onclick=()=>showToast(cart?`${cart} item - Rp ${total.toLocaleString('id-ID')}`:'Keranjang kosong');
+function showToast(msg){
+  const t=document.getElementById('toast');t.innerText=msg;
+  gsap.to(t,{opacity:1,y:-8,duration:.25,onComplete:()=>gsap.to(t,{opacity:0,delay:1.6,duration:.25})});
+}
+</script>
+
+<script>
+(function(){
+  const el=document.getElementById('waveTitle');
+  if(!el) return;
+  function split(node){
+    [...node.childNodes].forEach(child=>{
+      if(child.nodeType===3){
+        const frag=document.createDocumentFragment();
+        [...child.textContent].forEach(ch=>{
+          if(ch===' '){ const s=document.createElement('span'); s.className='w-space'; frag.appendChild(s); }
+          else{ const s=document.createElement('span'); s.className='w'; s.textContent=ch; frag.appendChild(s); }
+        });
+        node.replaceChild(frag,child);
+      } else if(child.nodeType===1){ split(child); }
+    });
+  }
+  split(el);
+  let i=0;
+  el.querySelectorAll('.w').forEach(s=>{ s.style.animationDelay = (i++ * 0.045) + 's'; });
+})();
+
+(function(){
+  const brands = ["NIKE","ZARA","ADIDAS","GUCCI","H&M","UNIQLO","PRADA","CHANEL","DIOR","LEVI'S","PULL&BEAR","BERSHKA","MANGO","CALVIN KLEIN","TOMMY HILFIGER","LACOSTE","PUMA","NEW BALANCE","CONVERSE","LOUIS VUITTON"];
+  const boxes = document.querySelectorAll('#brandAds .brand-box span');
+  let start = 6;
+  function setBox(i, brand){
+    const el = boxes[i];
+    el.textContent = brand;
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+  }
+  function cycle(){
+    for(let i=0; i<6; i++){
+      setTimeout(()=>{ setBox(i, brands[(start + i) % brands.length]); }, i * 150);
+    }
+    start += 6;
+  }
+  setInterval(cycle, 3200);
+})();
+</script>
+
+</body>
+</html>

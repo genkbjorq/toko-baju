@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Halaman yang jangan di-index Google
+Disallow: /preview
+Disallow: /*?*
+Disallow: /cart
+
+# Lokasi sitemap (ganti domain kamu nanti)
+Sitemap: https://danishwear.netlify.app/sitemap.xml
+
+# Batas bot biar gak bikin lemot
+Crawl-delay: 10
